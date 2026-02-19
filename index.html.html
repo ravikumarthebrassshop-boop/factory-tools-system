@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Tools ERP</title>
+
+<style>
+body{font-family:Arial;background:#f4f6f9;padding:20px;}
+.card{background:white;padding:20px;border-radius:10px;max-width:550px;margin:auto;box-shadow:0 0 15px #ccc;}
+input{width:100%;padding:8px;margin:5px 0;}
+button{padding:10px;background:#1565c0;color:white;border:none;width:100%;margin-top:10px;}
+h2{text-align:center;}
+.dashboard{background:#e3f2fd;padding:10px;margin-bottom:10px;border-radius:5px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div id="loginBox">
+<h2>Factory Login</h2>
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="mainBox" style="display:none;">
+
+<div class="dashboard">
+<b>Dashboard:</b><br>
+System Ready for Entry<br>
+Print Option Available<br>
+Multi User Active
+</div>
+
+<h2>Daily Tool Entry</h2>
+
+<form id="toolForm">
+
+Used Date:
+<input type="date" name="usedDate" required>
+
+Tool Name:
+<input type="text" name="tool" required>
+
+IN:
+<input type="number" name="inQty" value="0">
+
+OUT:
+<input type="number" name="outQty" value="0">
+
+Damage:
+<input type="number" name="damage" value="0">
+
+Machine No:
+<input type="text" name="machine">
+
+Person Name:
+<input type="text" name="person">
+
+<button type="submit">Submit Entry</button>
+<button type="button" onclick="window.print()">Print</button>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+<script>
+
+const scriptURL = 'https://script.google.com/macros/s/AKfycbzTpP1VEpIkN-hovnbEfbJSuDJU9rqT2RNmosbtAYSniM1rDTkoWxxCyoK5jwW4bA/exec
+';
+
+function login(){
+  var u=document.getElementById("user").value;
+  var p=document.getElementById("pass").value;
+
+  if((u==="admin" && p==="admin123") ||
+     (u==="supervisor" && p==="sup123") ||
+     (u==="operator" && p==="op123")){
+     
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("mainBox").style.display="block";
+  } else {
+    alert("Invalid Login");
+  }
+}
+
+document.getElementById('toolForm').addEventListener('submit', e=>{
+e.preventDefault();
+fetch(scriptURL,{method:'POST',body:new FormData(document.getElementById('toolForm'))})
+.then(response=>{
+document.getElementById("msg").innerHTML="✅ Entry Saved Successfully!";
+document.getElementById("toolForm").reset();
+})
+.catch(error=>alert("Error"));
+});
+
+</script>
+</body>
+</html>
